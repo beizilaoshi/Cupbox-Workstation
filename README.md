@@ -1,5 +1,7 @@
 # Cupbox Workstation
 
+**Cupbox 大分支的专业工作站版**。本仓库以 [beizilaoshi/Cupbox](https://github.com/beizilaoshi/Cupbox) 为上游项目，围绕本地优先的桌面 Agent 工作流持续扩展；这里发布的是面向专业开发的独立工作站版本。
+
 本地优先的桌面 Agent 工作站。当前版本提供 Tauri 工作台、工作区导入/导出、MCP stdio 逐次审批、OpenAI 兼容编码 Agent、最多 4 个隔离 worktree 子 Agent、文件差异评审、本地文本/符号索引与项目记忆、E2B 云沙箱和 SSH 远程执行。Agent 可选择在本机、E2B 或 SSH 执行；远程任务会先审批安全文件清单，每次命令和文件写入仍需单独审批。E2B API key 仅保存在应用运行内存中；SSH 私钥留在本机并通过 OpenSSH 使用。远端命令产生的文件可手动扫描回传并逐个审阅，不会自动同步。
 
 ## 当前阶段

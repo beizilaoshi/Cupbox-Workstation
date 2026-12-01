@@ -2,6 +2,8 @@
 
 首个 Windows x64 安装包，面向评估和早期使用。
 
+本版本属于 **Cupbox 大分支的专业工作站版**，基于 [beizilaoshi/Cupbox](https://github.com/beizilaoshi/Cupbox) 上游项目发展，独立维护桌面工作站能力。
+
 ## 安装包
 
 - `Cupbox Workstation_0.1.0_x64-setup.exe`：NSIS 安装程序。
