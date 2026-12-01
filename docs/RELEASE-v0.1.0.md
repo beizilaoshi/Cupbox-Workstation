@@ -1,6 +1,6 @@
-# Cupbox Workstation v0.1.0
+# Cupbox Workstation v0.1.0 Preview 1
 
-首个 Windows x64 安装包，面向评估和早期使用。
+首个 Windows x64 预览版，面向评估和早期使用。尚未配置代码签名证书。
 
 本版本属于 **Cupbox 大分支的专业工作站版**，基于 [beizilaoshi/Cupbox](https://github.com/beizilaoshi/Cupbox) 上游项目发展，独立维护桌面工作站能力。
 
