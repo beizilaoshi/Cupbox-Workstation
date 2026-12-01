@@ -1,0 +1,13 @@
+.activity-workbench { flex: 1; min-height: 0; flex-direction: column; gap: 12px; overflow: auto; padding: 22px clamp(14px, 3vw, 38px); }
+.activity-section { padding: 14px; }
+.activity-section > p { color: #87938e; font-size: 10px; }
+.activity-row { min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid #2b3532; }
+.activity-status { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #89948f; }
+.activity-review, .activity-succeeded { background: #81c49c; }
+.activity-running, .activity-pending { background: #e3c978; }
+.activity-failed, .activity-interrupted, .activity-cancelled { background: #dc8f82; }
+.activity-row-main { min-width: 0; flex: 1; }
+.activity-row-main strong, .activity-row-main small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.activity-row-main strong { color: #cbd6d0; font-size: 10px; font-weight: 500; }
+.activity-row-main small { margin-top: 4px; color: #7d8a85; font: 8px var(--mono, monospace); }
+.activity-row em { color: #9ba7a1; font-size: 9px; font-style: normal; }

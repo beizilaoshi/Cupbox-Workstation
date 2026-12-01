@@ -1,0 +1,44 @@
+[package]
+name = "cupbox-workstation"
+version = "0.1.0"
+description = "Local-first AI development workstation"
+authors = ["Cupbox"]
+edition = "2021"
+license = "MIT"
+default-run = "cupbox-workstation"
+
+[lib]
+name = "cupbox_workstation_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "cupbox-workstation"
+path = "src/main.rs"
+
+[[bin]]
+name = "cupbox-mcp"
+path = "src/bin/cupbox-mcp.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+axum = { version = "=0.8.8", features = ["http1", "json", "tokio"] }
+base64 = "=0.23.1"
+rmcp = { version = "=3.12.0", default-features = false, features = ["client", "server", "macros", "transport-child-process", "transport-io", "transport-streamable-http-client-reqwest", "transport-streamable-http-server", "which-command"] }
+schemars = "=1.2.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2.8.4"
+tauri-plugin-store = "2.5.1"
+process-wrap = { version = "=10.0.2", default-features = false, features = ["tokio1", "job-object", "kill-on-drop"] }
+reqwest = { version = "=0.13.5", default-features = false, features = ["json", "rustls"] }
+russh = { version = "=0.63.2", default-features = false, features = ["ring"] }
+tokio = { version = "1.54.1", features = ["process", "sync", "time", "io-util", "net", "macros", "rt-multi-thread"] }
+tokio-util = { version = "0.7.20", features = ["rt"] }
+tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["connect", "handshake", "rustls-tls-webpki-roots"] }
+futures-util = "=0.3.34"
+http = "=1.5.0"
+uuid = { version = "1.29.3", features = ["v4"] }
+zeroize = { version = "=1.9.2", features = ["alloc"] }

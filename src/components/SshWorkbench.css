@@ -1,0 +1,2 @@
+.ssh-config-grid label{min-width:0}.ssh-key-field{grid-column:1/-1}.ssh-key-row{display:flex;gap:8px}.ssh-key-row input{min-width:0;flex:1}.ssh-key-row button{white-space:nowrap}.ssh-config-grid input::-webkit-inner-spin-button{opacity:.6}
+@media(max-width:780px){.ssh-config-grid{grid-template-columns:minmax(0,1fr)}.ssh-key-field{grid-column:auto}.ssh-key-row{flex-wrap:wrap}.ssh-key-row input{flex-basis:100%}}

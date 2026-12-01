@@ -1,0 +1,24 @@
+.settings-workbench { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow: auto; padding: 22px clamp(14px, 3vw, 38px); }
+.settings-route-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.settings-route { min-height: 142px; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 14px; color: #d6e0da; text-align: left; cursor: pointer; }
+.settings-route > span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; background: #a7e3ca16; color: #a7e3ca; }
+.settings-route > span svg { width: 14px; height: 14px; }
+.settings-route strong { font-size: 12px; }
+.settings-route small { color: #85928d; font-size: 10px; line-height: 1.5; }
+.settings-route em { display: flex; align-items: center; gap: 5px; margin-top: auto; color: #a7e3ca; font-size: 9px; font-style: normal; }
+.settings-route em svg { width: 11px; height: 11px; }
+.settings-policy { padding: 15px; color: #bbc6c0; font-size: 11px; }
+.settings-policy ul { display: grid; gap: 8px; padding-left: 18px; color: #84918b; line-height: 1.5; }
+.external-mcp-card { display: grid; gap: 12px; padding: 16px; color: #d6e0da; }
+.external-mcp-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.external-mcp-heading h2 { margin: 4px 0; font-size: 15px; }
+.external-mcp-heading p { margin: 0; color: #85928d; font-size: 10px; }
+.external-mcp-boundary { padding: 9px 11px; border: 1px solid #a7e3ca20; border-radius: 8px; background: #a7e3ca08; color: #a9c7b9; font-size: 10px; line-height: 1.5; }
+.external-mcp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.external-mcp-configs { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+.external-mcp-configs label { display: grid; gap: 4px; color: #8e9b95; font-size: 9px; }
+.external-mcp-configs code { overflow: hidden; color: #b9c8c0; font: 10px ui-monospace, SFMono-Regular, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+.external-mcp-help { color: #7d8984; font-size: 9px; line-height: 1.5; }
+.external-mcp-notice, .external-mcp-error { color: #a7e3ca; font-size: 10px; }
+.external-mcp-error { color: #ff9c91; }
+@media (max-width: 760px) { .external-mcp-configs { grid-template-columns: 1fr 1fr; } .external-mcp-configs label { grid-column: 1 / -1; } }
