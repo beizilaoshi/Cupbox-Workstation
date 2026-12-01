@@ -1,10 +1,13 @@
-# Cupbox Workstation
+<div align="center">
+  <img src="public/branding/cupbox-monochrome-logo.png" width="72" height="72" alt="Cupbox Workstation Logo" />
+  <h1>Cupbox Workstation</h1>
+  <p><strong>Cupbox 大分支的专业工作站版</strong></p>
+  <p>基于 <a href="https://github.com/beizilaoshi/Cupbox">Cupbox</a> 上游项目，为专业开发打造的本地优先 AI 工作站。</p>
+</div>
 
-**Cupbox 大分支的专业工作站版**。本仓库以 [beizilaoshi/Cupbox](https://github.com/beizilaoshi/Cupbox) 为上游项目，围绕本地优先的桌面 Agent 工作流持续扩展；这里发布的是面向专业开发的独立工作站版本。
-
-![Cupbox Workstation 黑白 Logo](public/branding/cupbox-monochrome-logo.png)
-
-![Cupbox Workstation 工作台预览截图](docs/assets/workbench-preview.png)
+<p align="center">
+  <img src="docs/assets/workbench-preview.png" width="960" alt="Cupbox Workstation 工作台预览" />
+</p>
 
 本地优先的桌面 Agent 工作站。当前版本提供 Tauri 工作台、工作区导入/导出、MCP stdio 逐次审批、OpenAI 兼容编码 Agent、最多 4 个隔离 worktree 子 Agent、文件差异评审、本地文本/符号索引与项目记忆、E2B 云沙箱和 SSH 远程执行。Agent 可选择在本机、E2B 或 SSH 执行；远程任务会先审批安全文件清单，每次命令和文件写入仍需单独审批。E2B API key 仅保存在应用运行内存中；SSH 私钥留在本机并通过 OpenSSH 使用。远端命令产生的文件可手动扫描回传并逐个审阅，不会自动同步。
 
