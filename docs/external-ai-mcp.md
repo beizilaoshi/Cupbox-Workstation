@@ -21,17 +21,23 @@ Cupbox 必须保持运行。服务只接受本机 loopback 连接，不可被云
 
 ## 可用工具与权限
 
-- `cupbox_status`、`cupbox_get_workspace`：查看 Cupbox 服务状态和当前打开的项目路径。
+启用 MCP Provider 且持有有效 Bearer token 的本机客户端，可直接查询以下只读元数据，无需逐次弹出审批。请注意，工作区路径及已启用工具目录也属于项目相关信息：
+
+- `cupbox_status`：查看 Cupbox 服务状态、HTTP 端点与已启用工具数量。
+- `cupbox_get_workspace`：查看当前打开的项目路径。
+- `cupbox_list_tools`：读取已连接且已启用「允许 Agent 请求此工具」的外部 MCP 工具目录。
+
+以下操作则需要逐次审批：
+
 - `cupbox_list_tasks`、`cupbox_task_events`、`cupbox_task_diff`：读取任务列表、事件和代码差异。每次请求都需批准。
 - `cupbox_git_status`：读取当前项目 Git 状态，每次需批准。
 - `cupbox_ssh_run_command`：在 Cupbox 已配置的 SSH 主机执行命令；每次先展示完整命令并审批。不会自动配置主机或传输文件。
 - `cupbox_e2b_run_command`：在 Cupbox 已连接的 E2B 沙箱执行命令；每次先展示命令与工作目录并审批。不会自动创建沙箱。
 - `cupbox_search_web`：搜索公开网页；每次先展示查询并审批，只发送搜索词，结果链接不会自动打开。
 - `cupbox_start_agent_task`、`cupbox_cancel_task`：启动本地 Agent 任务或取消任务，每次需批准。新 Agent 的文件写入与命令仍各自单独审批。
-- `cupbox_list_tools`：读取已连接且已启用「允许 Agent 请求此工具」的外部 MCP 工具目录。
 - `cupbox_call_tool`：请求调用目录中的一个工具；Cupbox 逐次展示目标服务、工具名和参数并等待批准。
 
-拒绝或关闭 Cupbox 时，工具操作不会执行。停止接入会关闭本机 MCP 服务；轮换令牌会立即让已复制的旧配置失效。令牌保存在 Cupbox 本机应用配置中，不应把配置粘贴给不受信任的 AI 客户端。
+需要审批的操作被拒绝时不会执行。关闭 Cupbox 或停止接入会关闭本机 MCP 服务；轮换令牌会立即让已复制的旧配置失效。令牌保存在 Cupbox 本机应用配置中，仅将连接配置提供给可信的本机 AI 客户端；不再使用或怀疑令牌泄露时，请停止接入或轮换令牌。
 
 ## 网页搜索
 

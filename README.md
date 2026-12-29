@@ -23,10 +23,10 @@
 - 工作区面板仅保存所选路径，不自动枚举、读取或修改项目内容；目录是否存在只通过 Rust 侧元数据检查确认。
 - MCP 服务目录支持本机 stdio 服务配置；服务定义保存在应用配置目录，应用启动不会自动连接服务。
 - 连接前会展示启动命令、参数和工作目录；服务以当前 Windows 账户权限运行，Cupbox 尚未为 MCP 服务提供沙箱。
-- 每次 MCP 工具调用和资源读取均先显示审批；敏感环境变量只在连接期间保留于内存，审批记录只在当前运行显示且不保存完整参数/输出。
-- Cupbox 既可作为 MCP 客户端连接本机 stdio 服务，也可作为 MCP Provider 向其他 AI 提供 stdio 与 Streamable HTTP 接口。Provider 默认关闭，只监听 `127.0.0.1:47832` 并要求 Bearer token。外部 AI 可读取已启用工具目录，通过 Cupbox 调用已连接 MCP 服务；每次调用仍在 Cupbox 中逐次审批。配置入口位于“设置 → 让其他 AI 调用 Cupbox”。
+- 作为 MCP 客户端调用已连接服务的工具或读取其资源时，均先显示审批；敏感环境变量只在连接期间保留于内存，审批记录只在当前运行显示且不保存完整参数/输出。
+- Cupbox 既可作为 MCP 客户端连接本机 stdio 服务，也可作为 MCP Provider 向其他 AI 提供 stdio 与 Streamable HTTP 接口。Provider 默认关闭，只监听 `127.0.0.1:47832` 并要求 Bearer token。外部 AI 可读取已启用工具目录；通过 Cupbox 请求调用已连接的 MCP 服务工具时，仍需在 Cupbox 内逐次审批。配置入口位于“设置 → 让其他 AI 调用 Cupbox”。
 - 对外 MCP Provider 提供状态查询、任务与 Git 信息、Agent 任务、SSH/E2B 命令、网页搜索，以及经过审批的已连接 MCP 工具调用。暂不开放公网、局域网或 OAuth；外部客户端与 Cupbox 必须运行在同一台电脑。
-- 外部 MCP 的读取、任务启动/取消、SSH/E2B 远程命令及外部 MCP 工具调用逐次审批；Agent 后续文件写入和命令仍走各自审批。客户端示例见 [外部 AI MCP 接入说明](docs/external-ai-mcp.md)。
+- 启用 Provider 后，持有有效 Bearer token 的本机客户端可以直接调用 `cupbox_status`、`cupbox_get_workspace` 和 `cupbox_list_tools` 查询状态、当前项目路径与已启用工具目录，无需逐次审批。读取任务记录或 Git 信息、任务启动/取消、SSH/E2B 远程命令、网页搜索以及调用已连接的 MCP 工具均需逐次审批；Agent 后续文件写入和命令仍走各自审批。请仅向可信的本机客户端提供连接配置。客户端示例见 [外部 AI MCP 接入说明](docs/external-ai-mcp.md)。
 - 命令面板支持搜索、方向键选择、Enter 选择、Escape 关闭和 Ctrl/Cmd+K 快捷键。
 - 命令面板动作已连接工作区、Agent、任务图、Git、MCP、E2B、SSH、本地检索与设置页面。
 - Agent 支持 OpenAI Chat Completions 兼容 API。API 地址和模型名保存在本机配置，API key 只保存在当前运行的内存中，重启后需要重新输入。
