@@ -29,9 +29,9 @@
 - 启用 Provider 后，持有有效 Bearer token 的本机客户端可以直接调用 `cupbox_status`、`cupbox_get_workspace` 和 `cupbox_list_tools` 查询状态、当前项目路径与已启用工具目录，无需逐次审批。读取任务记录或 Git 信息、任务启动/取消、SSH/E2B 远程命令、网页搜索以及调用已连接的 MCP 工具均需逐次审批；Agent 后续文件写入和命令仍走各自审批。请仅向可信的本机客户端提供连接配置。客户端示例见 [外部 AI MCP 接入说明](docs/external-ai-mcp.md)。
 - 命令面板支持搜索、方向键选择、Enter 选择、Escape 关闭和 Ctrl/Cmd+K 快捷键。
 - 命令面板动作已连接工作区、Agent、任务图、Git、MCP、E2B、SSH、本地检索与设置页面。
-- Agent 支持 OpenAI Chat Completions 兼容 API。API 地址和模型名保存在本机配置，API key 只保存在当前运行的内存中，重启后需要重新输入。
+- Agent 支持 OpenAI Chat Completions 兼容 API。API 地址和模型名保存在本机配置，API key 只保存在当前运行的内存中，重启后需要重新输入。基础 URL、工具调用兼容性及本地服务配置见 [模型服务接入指南](docs/model-provider-setup.md)。
 - Agent 可按需搜索公开网页；每次请求前显示搜索词并等待审批，结果作为不可信网页数据返回，不会自动访问结果链接。
-- Agent 任务要求选择一个本地 Git 工作区。模型只收到任务描述与 Agent 明确读取的文本文件；开始前 UI 会显示发送目的地址并要求确认。
+- Agent 任务要求选择一个本地 Git 工作区。模型收到任务描述、系统指令和工具定义，以及后续按需读取的文件/索引/记忆和工具执行结果（包括命令、MCP 与网页搜索结果）；开始前 UI 会显示发送目的地址并要求确认。
 - 文件读取仅限所选项目中的 UTF-8 文本，跳过 `.git`、`node_modules`、`target`、`dist`、`vendor`、`.cupbox` 和符号链接。写入与命令执行都逐次弹出审批；拒绝后不会执行。
 - 命令在所选工作区目录、以当前账户权限运行，带有超时与输出上限，但**审批不是沙箱**。只批准你检查过的可执行程序和参数。
 - Agent 写入前保存恢复快照，完成或异常退出后可查看差异、逐文件恢复或接受变更。任务恢复记录保存在本机，不包含 API key。
